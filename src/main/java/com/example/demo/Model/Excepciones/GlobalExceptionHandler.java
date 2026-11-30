@@ -124,6 +124,12 @@ public class GlobalExceptionHandler {
         return buildResponse(ex.getMessage(), HttpStatus.CONFLICT);
     }
 
+    // La API del dólar no respondió y no hay ninguna cotización guardada -> 503
+    @ExceptionHandler(CotizacionNoDisponibleException.class)
+    public ResponseEntity<Map<String, Object>> handleCotizacionNoDisponible(CotizacionNoDisponibleException ex) {
+        return buildResponse(ex.getMessage(), HttpStatus.SERVICE_UNAVAILABLE);
+    }
+
     // Un @PreAuthorize que no se cumple (ej: un usuario común quiere crear una FAQ) -> 403.
     // Sin esto lo atraparía el handler de RuntimeException y respondería 500.
     @ExceptionHandler(AccessDeniedException.class)
