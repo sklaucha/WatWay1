@@ -17,9 +17,10 @@ public class CotizacionController {
 
     private final CotizacionService cotizacionService;
 
-    // GET /cotizacion/BLUE (también OFICIAL o BOLSA). Un tipo inválido responde 400.
+    // GET /cotizacion/BLUE (también OFICIAL o BOLSA, en mayúsculas o minúsculas).
+    // Un tipo inválido responde 400.
     @GetMapping("/{tipo}")
-    public ResponseEntity<CotizacionDTO> obtener(@PathVariable TipoDolar tipo) {
-        return ResponseEntity.ok(cotizacionService.obtener(tipo));
+    public ResponseEntity<CotizacionDTO> obtener(@PathVariable String tipo) {
+        return ResponseEntity.ok(cotizacionService.obtener(TipoDolar.desde(tipo)));
     }
 }

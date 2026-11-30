@@ -22,4 +22,14 @@ public enum TipoDolar {
     public String getNombre() {
         return nombre;
     }
+
+    // Acepta "blue", "Blue" o "BLUE". Si no existe, IllegalArgumentException -> 400
+    public static TipoDolar desde(String texto) {
+        for (TipoDolar t : values()) {
+            if (t.name().equalsIgnoreCase(texto)) {
+                return t;
+            }
+        }
+        throw new IllegalArgumentException("Tipo de dólar inválido. Usá OFICIAL, BLUE o BOLSA");
+    }
 }
