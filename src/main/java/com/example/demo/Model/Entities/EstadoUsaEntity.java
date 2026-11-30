@@ -23,8 +23,4 @@ public class EstadoUsaEntity {
 
     @Column(nullable = false, length = 30)
     private String region;
-
-    // Lo marca el admin desde su panel
-    @Column(name = "tiene_empleadores", nullable = false)
-    private boolean tieneEmpleadores;
 }

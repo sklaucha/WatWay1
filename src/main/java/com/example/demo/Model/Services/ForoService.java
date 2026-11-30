@@ -63,14 +63,6 @@ public class ForoService {
                 .toList();
     }
 
-    // Solo ADMIN (lo controla el controller)
-    public EstadoForoDTO marcarEmpleadores(String codigo, boolean tieneEmpleadores) {
-        EstadoUsaEntity estado = buscarEstado(codigo);
-        estado.setTieneEmpleadores(tieneEmpleadores);
-        estadoUsaRepository.save(estado);
-        long cantidad = foroTemaRepository.findByEstado_CodigoOrderByFechaCreacionDesc(estado.getCodigo()).size();
-        return toEstadoDTO(estado, cantidad);
-    }
 
     // ================= TEMAS (CRUD) =================
 
@@ -197,7 +189,7 @@ public class ForoService {
     }
 
     private EstadoForoDTO toEstadoDTO(EstadoUsaEntity e, long cantidadTemas) {
-        return new EstadoForoDTO(e.getCodigo(), e.getNombre(), e.getRegion(), e.isTieneEmpleadores(), cantidadTemas);
+        return new EstadoForoDTO(e.getCodigo(), e.getNombre(), e.getRegion(), cantidadTemas);
     }
 
     private TemaResumenDTO toResumen(ForoTemaEntity t) {

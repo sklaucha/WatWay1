@@ -12,6 +12,5 @@ public class EstadoForoDTO {
     private String codigo;
     private String nombre;
     private String region;
-    private boolean tieneEmpleadores;
     private long cantidadTemas;
 }

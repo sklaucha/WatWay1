@@ -7,7 +7,6 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
-import java.util.Set;
 
 // Carga los estados del foro la primera vez que arranca el back
 // (igual que RoleInitializer con los roles). Si ya están, no hace nada.
@@ -17,11 +16,6 @@ import java.util.Set;
 public class EstadoInitializer implements CommandLineRunner {
 
     private final EstadoUsaRepository estadoUsaRepository;
-
-    // Estados donde la agencia arranca con empleadores (después los cambia el admin)
-    private static final Set<String> CON_EMPLEADORES = Set.of(
-            "NV", "AZ", "WY", "ND", "SD", "NE", "KS", "OK", "IA", "MO", "IL",
-            "IN", "KY", "AR", "LA", "MS", "AL", "SC", "WV", "CT", "MD", "DE");
 
     // {codigo, nombre, region}
     private static final List<String[]> ESTADOS = List.of(
@@ -85,7 +79,6 @@ public class EstadoInitializer implements CommandLineRunner {
                         .codigo(e[0])
                         .nombre(e[1])
                         .region(e[2])
-                        .tieneEmpleadores(CON_EMPLEADORES.contains(e[0]))
                         .build());
             }
         }
