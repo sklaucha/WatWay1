@@ -10,7 +10,7 @@ import java.time.LocalDate;
 public class MovimientoDTO {
     private Long id;
 
-    @NotBlank(message = "La descripción es obligatoria")
+    // Opcional: puede venir vacia
     @Size(max = 255, message = "La descripción no puede superar los 255 caracteres")
     private String description;
 
