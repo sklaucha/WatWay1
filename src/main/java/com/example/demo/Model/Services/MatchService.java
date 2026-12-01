@@ -75,6 +75,10 @@ public class MatchService {
         if (!likeRecíproco.isEmpty() && likeRecíproco.get(0).isLiked()) {
             match.setMatched(true);
             likeRecíproco.get(0).setMatched(true);
+            // Quien da este like ve "¡Es un match!" en la respuesta: ya está avisado.
+            // El otro dio su like antes y no se enteró: queda pendiente de aviso.
+            match.setAvisado(true);
+            likeRecíproco.get(0).setAvisado(false);
             matchRepository.save(match);
             matchRepository.save(likeRecíproco.get(0));
             return "¡Es un match!";
@@ -117,6 +121,29 @@ public class MatchService {
         return Stream.concat(matchesComoOrigen.stream(), matchesComoDestino.stream())
                 .filter(UsuarioEntity::isActivo)
                 .distinct().map(usuarioMapper::toMatchDTO).collect(Collectors.toList());
+    }
+
+    // Matches que se formaron con el like del otro y que el usuario logueado todavía no vio.
+    // El front los consulta cada tanto para mostrar "¡Tenés un match con ...!".
+    public List<UsuarioMatchDTO> getMatchesNuevos() {
+        UsuarioEntity actual = usuarioActual.getUsuario();
+        return matchRepository.findByUsuarioOrigenAndMatchedTrueAndAvisadoFalse(actual).stream()
+                .map(MatchEntity::getUsuarioDestino)
+                .filter(UsuarioEntity::isActivo)
+                .map(usuarioMapper::toMatchDTO)
+                .collect(Collectors.toList());
+    }
+
+    // El usuario logueado ya vio el aviso del match con otroUsuarioId.
+    // Si no había nada pendiente no hace nada (llamarlo dos veces no es un error).
+    @Transactional
+    public void marcarMatchVisto(Long otroUsuarioId) {
+        UsuarioEntity actual = usuarioActual.getUsuario();
+        UsuarioEntity otro = usuarioRepository.findById(otroUsuarioId)
+                .orElseThrow(() -> new UsuarioNotFoundException("Usuario no encontrado"));
+        List<MatchEntity> mios = matchRepository.findByUsuarioOrigenAndUsuarioDestino(actual, otro);
+        mios.forEach(m -> m.setAvisado(true));
+        matchRepository.saveAll(mios);
     }
 
     // Oculta un perfil para "origen" (se usa al denunciarlo), como un bloqueo:

@@ -39,6 +39,19 @@ public class MatchController {
         return ResponseEntity.ok(matchService.getMatches());
     }
 
+    // Matches que se formaron cuando el otro dio like y que yo todavía no vi
+    @GetMapping("/nuevos")
+    public ResponseEntity<List<UsuarioMatchDTO>> getMatchesNuevos() {
+        return ResponseEntity.ok(matchService.getMatchesNuevos());
+    }
+
+    // Ya vi el aviso del match con este usuario: no se vuelve a mostrar
+    @PostMapping("/nuevos/{usuarioId}/visto")
+    public ResponseEntity<Void> marcarMatchVisto(@PathVariable Long usuarioId) {
+        matchService.marcarMatchVisto(usuarioId);
+        return ResponseEntity.noContent().build();
+    }
+
     @DeleteMapping("/{usuarioId}")
     public ResponseEntity<String> eliminarMatch(@PathVariable Long usuarioId) {
         return ResponseEntity.ok(matchService.eliminarMatch(usuarioId));

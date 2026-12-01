@@ -26,5 +26,8 @@ public interface MatchRepository extends JpaRepository<MatchEntity, Long> {
     @Query("SELECT m.usuarioDestino.id FROM MatchEntity m WHERE m.usuarioOrigen = :usuario")
     List<Long> findUsuariosEvaluadosByOrigen(@Param("usuario") UsuarioEntity usuario);
 
+    // Matches que el usuario todavía no vio (avisado = false; las filas viejas con null no entran)
+    List<MatchEntity> findByUsuarioOrigenAndMatchedTrueAndAvisadoFalse(UsuarioEntity usuarioOrigen);
+
     boolean existsByUsuarioOrigenAndUsuarioDestinoAndMatched(UsuarioEntity emisor, UsuarioEntity receptor, boolean b);
 }
