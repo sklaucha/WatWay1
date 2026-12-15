@@ -17,7 +17,7 @@ import java.time.LocalDate;
 
 public class ChecklistItem {
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Enumerated(EnumType.STRING)

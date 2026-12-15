@@ -13,7 +13,7 @@ import lombok.*;
 public class Checklist {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @OneToOne

@@ -1,5 +1,8 @@
     package com.example.demo.Seguridad.Controllers;
-
+    import com.example.demo.Seguridad.DTO.OlvidePasswordRequest;
+    import com.example.demo.Seguridad.DTO.RestablecerPasswordRequest;
+    import com.example.demo.Seguridad.Services.PasswordResetService;
+    import java.util.Map;
     import com.example.demo.Seguridad.DTO.AuthResponse;
     import com.example.demo.Seguridad.DTO.BajaCuentaRequest;
     import com.example.demo.Seguridad.DTO.RefreshTokenRequest;
@@ -24,6 +27,7 @@
         private final JwtService jwtService;
         private final TokenBlacklistService tokenBlacklistService;
         private final UsuarioService usuarioService;
+        private final PasswordResetService passwordResetService;
 
         @PostMapping("/login")
         public ResponseEntity<AuthResponse> login(@RequestBody LoginRequestDTO request) {
@@ -60,7 +64,19 @@
                     jwtService.generateRefreshToken(credentials)
             ));
         }
+        @PostMapping("/olvide-password")
+        public ResponseEntity<Map<String, String>> olvidePassword(@Valid @RequestBody OlvidePasswordRequest request) {
+            passwordResetService.solicitar(request.getEmail());
+            return ResponseEntity.ok(Map.of("mensaje",
+                    "Si el email está registrado, te enviamos un link para restablecer la contraseña."));
+        }
 
+        // Paso 2: desde el link del mail, el usuario elige la contraseña nueva
+        @PostMapping("/restablecer-password")
+        public ResponseEntity<Map<String, String>> restablecerPassword(@Valid @RequestBody RestablecerPasswordRequest request) {
+            passwordResetService.restablecer(request.getToken(), request.getNueva());
+            return ResponseEntity.ok(Map.of("mensaje", "Contraseña actualizada. Ya podés iniciar sesión."));
+        }
         @PostMapping("/logout")
         public ResponseEntity<String> logout(@RequestHeader("Authorization") String authHeader,
                                              @RequestBody RefreshTokenRequest request) {
